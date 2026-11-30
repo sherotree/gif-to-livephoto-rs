@@ -1,0 +1,39 @@
+[package]
+name = "gif-to-livephoto"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+authors = ["Sherotree <wytreeshero@163.com>"]
+license = "MIT"
+description = "Convert animated GIFs into iPhone-compatible Live Photo packages (.livp)"
+repository = "https://github.com/sherotree/gif-to-livephoto-rs"
+homepage = "https://github.com/sherotree/gif-to-livephoto-rs"
+documentation = "https://docs.rs/gif-to-livephoto"
+readme = "README.md"
+keywords = ["gif", "livephoto", "iphone", "photo", "video"]
+categories = ["multimedia::video", "multimedia::encoding"]
+exclude = [".git*", "target/"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lib]
+name = "gif_to_livephoto"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gif-to-livephoto"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[features]
+default = []
+cli = []
+
+[dependencies]
+thiserror = "1.0"
+uuid = { version = "=1.8.0", features = ["v4"] }
+getrandom = "=0.2.14"
+
+[dev-dependencies]
